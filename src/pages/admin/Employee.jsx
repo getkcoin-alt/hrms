@@ -704,6 +704,7 @@ import UpdateContract from "./UpdateContract";
 import AntSwitch from "../../components/ui/base/AntSwitch";
 import useInfinitePagination from "../../hooks/useInfinitePagination";
 import TableShimmer from "../../components/common/shimmer/TableShimmer";
+import PersonSearchRoundedIcon from "@mui/icons-material/PersonSearchRounded";
 
 export default function EmployeesPage() {
   const [open, setOpen] = useState(false);
@@ -970,6 +971,16 @@ export default function EmployeesPage() {
       align: "center",
       renderCell: (row) => (
         <Stack direction="row" spacing={1.5} justifyContent="center" alignItems="center">
+          <IconButton
+            size="small"
+            component={Link}
+            to={`/people/employees/${row.userId}`}
+            aria-label={`Open ${row.name} employee 360`}
+            title="Employee 360"
+            color="primary"
+          >
+            <PersonSearchRoundedIcon sx={{ fontSize: 20 }} />
+          </IconButton>
           {/* 1. Update Employee (Redirect) */}
           <IconButton
             size="small"

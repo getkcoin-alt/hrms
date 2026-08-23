@@ -165,14 +165,6 @@ export default function BottomNavigation() {
   const isInCall = chat?.call?.callState === "calling" || chat?.call?.callState === "connected";
   const isCallMinimized = chat?.callMinimized;
 
-  // Hide chat button during full-screen call (not minimized)
-  if (isInCall && !isCallMinimized) return null;
-
-  // Hide chat button for Free plan or during logout
-  const hasChatAccess = role === "super_admin" || hasFeature("texting_chat_box");
-  if (!hasChatAccess || !chat?.loggedInUserId) return null;
-  const onChatRoute = location.pathname.startsWith("/chat");
-
   useEffect(() => {
     debugChat(
       "BottomNavigation state changed",
@@ -184,7 +176,13 @@ export default function BottomNavigation() {
     );
   }, [hasNewChatPulse, unreadTotalCount]);
 
+  // Hide chat button during full-screen call (not minimized)
+  if (isInCall && !isCallMinimized) return null;
 
+  // Hide chat button for Free plan or during logout
+  const hasChatAccess = role === "super_admin" || hasFeature("texting_chat_box");
+  if (!hasChatAccess || !chat?.loggedInUserId) return null;
+  const onChatRoute = location.pathname.startsWith("/chat");
 
   return (
     <Box

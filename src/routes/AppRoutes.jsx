@@ -468,6 +468,13 @@ import BlogCMS from "../pages/superadmin/BlogCMS";
 import AddBlog from "../pages/superadmin/AddBlog";
 import Categories from "../pages/superadmin/Categories";
 import Promotions from "../pages/superadmin/Promotions";
+import Today from "../features/peopleos/pages/Today";
+import MyWork from "../features/peopleos/pages/MyWork";
+import ScrizaAIWorkspace from "../features/peopleos/pages/ScrizaAIWorkspace";
+import InsightsOverview from "../features/peopleos/pages/InsightsOverview";
+import WorkflowsOverview from "../features/peopleos/pages/WorkflowsOverview";
+import Employee360 from "../features/peopleos/pages/Employee360";
+import AddEmployeeWizard from "../features/peopleos/pages/AddEmployeeWizard";
 // import ChatPage from "../pages/chat/Chat";
 // import NewChatPage from "../pages/chat/NewChat";
 
@@ -480,6 +487,12 @@ export default function AppRoutes() {
     () => ({
       super_admin: [
         "/dashboard",
+        "/overview",
+        "/my-work",
+        "/scriza-ai",
+        "/insights",
+        "/workflows",
+        "/people/employees",
         "/companies",
         "/companies/add",
         "/contact-requests",
@@ -500,6 +513,12 @@ export default function AppRoutes() {
       ],
       admin: [
         "/dashboard",
+        "/overview",
+        "/my-work",
+        "/scriza-ai",
+        "/insights",
+        "/workflows",
+        "/people/employees",
         "/employees",
         "/employees/add",
         "/employees/managers",
@@ -542,6 +561,10 @@ export default function AppRoutes() {
       ],
       employee: [
         "/dashboard",
+        "/overview",
+        "/my-work",
+        "/scriza-ai",
+        "/people/employees",
         "/personalDetails",
         "/departments",
         "/attendance",
@@ -590,6 +613,10 @@ export default function AppRoutes() {
     <Routes>
       <Route
         path="/dashboard"
+        element={<Today />}
+      />
+      <Route
+        path="/overview"
         element={
           role === "super_admin" ? (
             <Dashboard />
@@ -600,9 +627,14 @@ export default function AppRoutes() {
           )
         }
       />
+      <Route path="/my-work" element={<MyWork />} />
+      <Route path="/scriza-ai" element={<ScrizaAIWorkspace />} />
+      <Route path="/people/employees/:id" element={<Employee360 />} />
 
       {role === "super_admin" && (
         <>
+          <Route path="/insights" element={<InsightsOverview />} />
+          <Route path="/workflows" element={<WorkflowsOverview />} />
           <Route path="/companies" element={<CompaniesPage />} />
           <Route path="/companies/add" element={<AddCompany />} />
           <Route path="/contact-requests" element={<ContactRequests />} />
@@ -640,8 +672,10 @@ export default function AppRoutes() {
 
       {role === "admin" && (
         <>
+          <Route path="/insights" element={<InsightsOverview />} />
+          <Route path="/workflows" element={<WorkflowsOverview />} />
           <Route path="/employees" element={<EmployeesPage />} />
-          <Route path="/employees/add" element={<AddEmployeePage />} />
+          <Route path="/employees/add" element={<AddEmployeeWizard />} />
           <Route path="/employees/addContract" element={<AddContract />} />
           <Route path="/employees/update/:id" element={<AddEmployeePage />} />
           <Route path="/employees/managers" element={<ManagersPage />} />

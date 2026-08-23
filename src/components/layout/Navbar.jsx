@@ -1010,6 +1010,7 @@ import {
   ListItemText,
   ClickAwayListener,
   useMediaQuery,
+  Chip,
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import ArrowRightAltOutlinedIcon from "@mui/icons-material/ArrowRightAltOutlined";
@@ -1033,12 +1034,14 @@ import { getErrorMessage, safeArray } from "../../utils/apiGuards";
 import { uniqueByKeys } from "../../utils/statusFilters";
 import { formatDistanceToNowStrict } from "date-fns";
 import DemoRoleSwitcher from "./DemoRoleSwitcher";
+import { usePeopleOS } from "../../features/peopleos/context/usePeopleOS";
 
 export default function Navbar({ toggleSidebar, sidebarOpen }) {
   const theme = useTheme();
   const { logout } = useAuth();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
   const [searchOpen, setSearchOpen] = useState(false);
+  const { setCommandOpen } = usePeopleOS();
 
   const sidebarWidth = sidebarOpen ? 260 : 65;
   const navigate = useNavigate();
@@ -1303,7 +1306,37 @@ export default function Navbar({ toggleSidebar, sidebarOpen }) {
             ml: 1,
           }}
         >
-          <Box></Box>
+          <Button
+            data-tour="navbar-search"
+            onClick={() => setCommandOpen(true)}
+            startIcon={<SearchIcon />}
+            aria-label="Open global search and command palette"
+            sx={{
+              display: { xs: "none", sm: "flex" },
+              minWidth: { sm: 250, lg: 360 },
+              justifyContent: "flex-start",
+              px: 1.75,
+              py: 1,
+              color: "text.secondary",
+              bgcolor: "var(--color-surface)",
+              border: "1px solid",
+              borderColor: "divider",
+              borderRadius: 2.5,
+              textTransform: "none",
+              boxShadow: "0 2px 10px var(--color-black-alpha-10)",
+            }}
+          >
+            <Box component="span" flex={1} textAlign="left">Search people or jump anywhere</Box>
+            <Chip label="⌘ K" size="small" variant="outlined" sx={{ ml: 1, height: 23 }} />
+          </Button>
+          <IconButton
+            data-tour="navbar-search-mobile"
+            aria-label="Open search"
+            onClick={() => setCommandOpen(true)}
+            sx={{ display: { xs: "inline-flex", sm: "none" } }}
+          >
+            <SearchIcon />
+          </IconButton>
           {/* Desktop Search */}
           {/* {!isMobile && (
             <Box

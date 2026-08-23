@@ -15,6 +15,8 @@ import "driver.js/dist/driver.css";
 import { getTourSteps } from "../../tour/tourSteps";
 // import useAuth from '../../hooks/useAuth';
 import { AuthContext } from "../../context/AuthContext.types";
+import CommandPalette from "../../features/peopleos/components/CommandPalette";
+import ScrizaAIDrawer from "../../features/peopleos/components/ScrizaAIDrawer";
 
 export default function MainLayout({ children }) {
   const theme = useTheme();
@@ -29,7 +31,14 @@ export default function MainLayout({ children }) {
     userRole === "admin" || userRole === "employee" || userRole === "user";
 
   const isDashboard =
-    location.pathname === "/" || location.pathname === "/dashboard";
+    location.pathname === "/" ||
+    location.pathname === "/dashboard" ||
+    location.pathname === "/my-work" ||
+    location.pathname === "/scriza-ai" ||
+    location.pathname === "/insights" ||
+    location.pathname === "/workflows" ||
+    location.pathname.startsWith("/people/employees/") ||
+    location.pathname === "/employees/add";
 
   const driverRef = useRef(null);
   const hasRunTour = useRef(false);
@@ -186,6 +195,8 @@ export default function MainLayout({ children }) {
               <BottomNavigation sidebarOpen={open} isMobile={isMobile} />
             </>
           )}
+          <CommandPalette />
+          <ScrizaAIDrawer />
         </Box>
       </Box>
     </ChatWidgetProvider>

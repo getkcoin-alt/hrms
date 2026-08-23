@@ -1015,6 +1015,9 @@ import MonitorHeartOutlinedIcon from "@mui/icons-material/MonitorHeartOutlined";
 import AppsOutlinedIcon from "@mui/icons-material/AppsOutlined";
 import LeaderboardOutlinedIcon from "@mui/icons-material/LeaderboardOutlined";
 import ArticleOutlinedIcon from "@mui/icons-material/ArticleOutlined";
+import AutoAwesomeOutlinedIcon from "@mui/icons-material/AutoAwesomeOutlined";
+import AccountTreeOutlinedIcon from "@mui/icons-material/AccountTreeOutlined";
+import BoltOutlinedIcon from "@mui/icons-material/BoltOutlined";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext.types";
 import { useProfile } from "../../context/useProfile";
@@ -1026,127 +1029,38 @@ const drawerWidth = 260;
 const collapsedWidth = 65;
 
 const super_admin = [
+  { id: "Home", text: "Home", icon: DashboardOutlinedIcon, path: "/dashboard" },
+  { id: "MyWork", text: "My Work", icon: AssignmentTurnedInOutlinedIcon, path: "/my-work" },
   {
-    id: "Dashboard",
-    text: "Dashboard",
-    icon: DashboardOutlinedIcon,
-    path: "/dashboard",
-  },
-  {
-    id: "Companies",
-    text: "Companies",
-    icon: BusinessOutlinedIcon,
-    path: "/companies",
-  },
-  // { id: 'Contact', text: 'Contact Requests', icon: ContactRequestIcon, path: '/contact-requests' },
-  {
-    id: "SubscriptionPlans",
-    text: "Subscription Plans",
-    icon: SubscriptionsOutlinedIcon,
-    path: "/subscription-plans",
-  },
-  { id: "Invoices", text: "Invoices", icon: ReceiptOutlinedIcon, path: "/invoices" },
-  {
-    id: "Admin",
-    text: "Admin",
-    icon: AdminPanelSettingsOutlinedIcon,
-    path: "/admin",
-  },
-  {
-    id: "Inbound",
-    text: "Inbound Requests",
-    icon: ContactMailOutlinedIcon,
-    // icon: MailOutlineOutlinedIcon,
-    path: "/inbound",
-  },
-
-
-  {
-    id: "CMS",
-    text: "CMS",
-    icon: ArticleOutlinedIcon,
-    path: "/blog-cms",
+    id: "Platform", text: "Platform", icon: BusinessOutlinedIcon, path: "/companies",
     subItems: [
-      {
-        id: "Blogs",
-        text: "Blogs",
-        path: "/blog-cms",
-      },
-      {
-        id: "Categories",
-        text: "Categories",
-        path: "/categories",
-      },
-      {
-        id: "Promotions",
-        text: "Promotions",
-        path: "/promotions",
-      },
+      { id: "Companies", text: "Organizations", path: "/companies" },
+      { id: "Admin", text: "Administrators", path: "/admin" },
+      { id: "Inbound", text: "Inbound Requests", path: "/inbound" },
     ],
   },
-
-  // {
-  //   id: "MoreApps",
-  //   text: "More Apps",
-  //   icon: AppsOutlinedIcon,
-  //   path: "#",
-  //   subItems: [
-  //     {
-  //       id: "LeadManagement",
-  //       text: "Lead Management",
-  //       icon: LeaderboardOutlinedIcon,
-  //       path: "/app/lead-management",
-  //       isExternal: true,
-  //     },
-  //   ],
-  // },
-  // {
-  //   id: "Settings",
-  //   text: "Settings",
-  //   icon: SettingsOutlinedIcon,
-  //   path: "/settings/general-settings",
-  //   subItems: [
-  //     {
-  //       id: "GeneralSettings",
-  //       text: "General Settings",
-  //       // icon: SettingsIcon,
-  //       path: "/settings/general-settings",
-  //     },
-  //     {
-  //       id: "EmailTemplates",
-  //       text: "Email Templates",
-  //       // icon: SettingsIcon,
-  //       path: "/settings/email-templates",
-  //     },
-  //     {
-  //       id: "PaymentSettings",
-  //       text: "Payment Settings",
-  //       // icon: SettingsIcon,
-  //       path: "/settings/payment-settings",
-  //     },
-  //     {
-  //       id: "Language",
-  //       text: "Language",
-  //       // icon: SettingsIcon,
-  //       path: "/settings/language-settings",
-  //     },
-  //     // {
-  //     //   id: "GoogleCaptcha",
-  //     //   text: "Google Captcha",
-  //     //   icon: SettingsIcon,
-  //     //   path: "/settings/google-captcha",
-  //     // },
-  //     {
-  //       id: "ProfileDetails",
-  //       text: "Profile Details",
-  //       icon: SettingsOutlinedIcon,
-  //       path: "/settings/profile",
-  //     },
-  //   ],
-  // },
+  {
+    id: "Commercial", text: "Commercial", icon: SubscriptionsOutlinedIcon, path: "/subscription-plans",
+    subItems: [
+      { id: "SubscriptionPlans", text: "Subscription Plans", path: "/subscription-plans" },
+      { id: "Invoices", text: "Invoices", path: "/invoices" },
+    ],
+  },
+  { id: "Insights", text: "Insights", icon: LeaderboardOutlinedIcon, path: "/insights" },
+  { id: "Workflows", text: "Workflows", icon: BoltOutlinedIcon, path: "/workflows" },
+  { id: "ScrizaAI", text: "Scriza AI", icon: AutoAwesomeOutlinedIcon, path: "/scriza-ai" },
+  {
+    id: "CMS", text: "Content", icon: ArticleOutlinedIcon, path: "/blog-cms",
+    subItems: [
+      { id: "Blogs", text: "Blogs", path: "/blog-cms" },
+      { id: "Categories", text: "Categories", path: "/categories" },
+      { id: "Promotions", text: "Promotions", path: "/promotions" },
+    ],
+  },
+  { id: "ProfileDetails", text: "Profile", icon: SettingsOutlinedIcon, path: "/settings/profile" },
 ];
 
-const admin = [
+const ADMIN_LEGACY = [
   {
     id: "Dashboard",
     text: "Dashboard",
@@ -1376,7 +1290,7 @@ const admin = [
   // },
 ];
 
-const employee = [
+const EMPLOYEE_LEGACY = [
   {
     id: "Dashboard",
     text: "Dashboard",
@@ -1484,6 +1398,108 @@ const employee = [
   // },
 ];
 
+const peopleOSAdmin = [
+  { id: "Home", text: "Home", icon: DashboardOutlinedIcon, path: "/dashboard" },
+  { id: "MyWork", text: "My Work", icon: AssignmentTurnedInOutlinedIcon, path: "/my-work" },
+  {
+    id: "People", text: "People", icon: GroupsOutlinedIcon, path: "/employees",
+    subItems: [
+      { id: "EmployeeDetails", text: "People Directory", path: "/employees" },
+      { id: "AddEmployee", text: "Add Employee", path: "/employees/add" },
+      { id: "DepartmentDetails", text: "Departments", path: "/departments" },
+      { id: "OrgChart", text: "Org Chart", path: "/employees/org-chart" },
+      { id: "MyDocument", text: "Documents", path: "/documents" },
+    ],
+  },
+  {
+    id: "Time", text: "Time", icon: EventNoteOutlinedIcon, path: "/attendances/view",
+    subItems: [
+      { id: "ViewAttendances", text: "Attendance", path: "/attendances/view" },
+      { id: "LeaveApplication", text: "Leave", path: "/leave-management/leave-application" },
+      { id: "Holiday", text: "Holidays", path: "/holiday" },
+    ],
+  },
+  {
+    id: "Talent", text: "Talent", icon: WorkOutlineOutlinedIcon, path: "/job-management/dashboard",
+    subItems: [
+      { id: "JobDashboard", text: "Talent Overview", path: "/job-management/dashboard" },
+      { id: "ManageJobs", text: "Jobs", path: "/job-management/manage-jobs" },
+      { id: "ApplicationDetails", text: "Candidates", path: "/job-management/application-details" },
+      { id: "Appraisals", text: "Performance", path: "/appraisals" },
+    ],
+  },
+  {
+    id: "PayrollManagement", text: "Payroll", icon: PaymentsOutlinedIcon, path: "/payroll-management/payroll",
+    subItems: [
+      { id: "Payroll", text: "Run Payroll", path: "/payroll-management/payroll" },
+      { id: "Reimbursement", text: "Reimbursements", path: "/reimbursement" },
+      { id: "AllowanceDetails", text: "Allowances", path: "/payroll-management/allowance" },
+      { id: "DeductionDetails", text: "Deductions", path: "/payroll-management/deduction" },
+    ],
+  },
+  {
+    id: "Engage", text: "Engage", icon: CampaignOutlinedIcon, path: "/announcement",
+    subItems: [
+      { id: "Announcement", text: "Announcements", path: "/announcement" },
+      { id: "Notification", text: "Notifications", path: "/notification" },
+    ],
+  },
+  { id: "Insights", text: "Insights", icon: LeaderboardOutlinedIcon, path: "/insights" },
+  { id: "Workflows", text: "Workflows", icon: BoltOutlinedIcon, path: "/workflows" },
+  { id: "ScrizaAI", text: "Scriza AI", icon: AutoAwesomeOutlinedIcon, path: "/scriza-ai" },
+  {
+    id: "AdminTools", text: "Admin", icon: AdminPanelSettingsOutlinedIcon, path: "/health-monitor",
+    subItems: [
+      { id: "HealthMonitor", text: "System Health", path: "/health-monitor" },
+      { id: "Subscription", text: "Subscription", path: "/subscription" },
+      { id: "Profile", text: "Profile", path: "/profile" },
+    ],
+  },
+];
+
+const peopleOSEmployee = [
+  { id: "Home", text: "Home", icon: DashboardOutlinedIcon, path: "/dashboard" },
+  { id: "MyWork", text: "My Work", icon: AssignmentTurnedInOutlinedIcon, path: "/my-work" },
+  {
+    id: "People", text: "People", icon: GroupsOutlinedIcon, path: "/personalDetails",
+    subItems: [
+      { id: "PersonalDetails", text: "My Profile", path: "/personalDetails" },
+      { id: "DepartmentDetails", text: "Department", path: "/departments" },
+    ],
+  },
+  {
+    id: "Time", text: "Time", icon: EventNoteOutlinedIcon, path: "/attendance",
+    subItems: [
+      { id: "Attendances", text: "Attendance", path: "/attendance" },
+      { id: "LeaveManagement", text: "Leave", path: "/leave-management" },
+      { id: "Holiday", text: "Holidays", path: "/holiday" },
+    ],
+  },
+  {
+    id: "MyTeam", text: "My Team", icon: AccountTreeOutlinedIcon, path: "/my-team",
+    subItems: [
+      { id: "MyTeamMembers", text: "Team Members", path: "/my-team" },
+      { id: "TeamLeaves", text: "Team Leave", path: "/team-leaves" },
+    ],
+  },
+  {
+    id: "Talent", text: "Talent", icon: WorkOutlineOutlinedIcon, path: "/job-openings",
+    subItems: [
+      { id: "JobOpenings", text: "Job Openings", path: "/job-openings" },
+      { id: "MyDocument", text: "My Documents", path: "/documents" },
+    ],
+  },
+  {
+    id: "PayrollManagement", text: "Pay & Benefits", icon: PaymentsOutlinedIcon, path: "/payroll-management",
+    subItems: [
+      { id: "Payroll", text: "My Payroll", path: "/payroll-management" },
+      { id: "Reimbursement", text: "Reimbursements", path: "/reimbursement" },
+    ],
+  },
+  { id: "Announcement", text: "Engage", icon: CampaignOutlinedIcon, path: "/announcement" },
+  { id: "ScrizaAI", text: "Scriza AI", icon: AutoAwesomeOutlinedIcon, path: "/scriza-ai" },
+];
+
 export default function Sidebar({ open, toggleSidebar, isMobile }) {
   const { role } = useContext(AuthContext);
   const location = useLocation();
@@ -1514,7 +1530,7 @@ export default function Sidebar({ open, toggleSidebar, isMobile }) {
   const [hoveredItem, setHoveredItem] = useState(null);
   const [anchorEl, setAnchorEl] = useState(null);
   const baseMenuItems =
-    role === "super_admin" ? super_admin : role === "admin" ? admin : employee;
+    role === "super_admin" ? super_admin : role === "admin" ? peopleOSAdmin : peopleOSEmployee;
 
   // Hide "Team Leaves" for non-manager employees
   const menuItems = useMemo(() => {

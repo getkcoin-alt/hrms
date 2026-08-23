@@ -27,6 +27,7 @@ import { AuthProvider } from "./context/AuthContext.jsx";
 import ProfileProvider from "./context/ProfileProvider.jsx";
 import SmartCacheProvider from "./context/SmartCacheProvider.jsx";
 import SubscriptionProvider from "./context/SubscriptionProvider.jsx";
+import { PeopleOSProvider } from "./features/peopleos/context/PeopleOSContext.jsx";
 
 
 // Chart.js setup (tumhara existing code)
@@ -53,8 +54,10 @@ ReactDOM.createRoot(document.getElementById("root")).render(
               <SmartCacheProvider>
                 <ProfileProvider>
                   <SubscriptionProvider>
-                    <GlobalToast />
-                    <App />
+                    <PeopleOSProvider>
+                      <GlobalToast />
+                      <App />
+                    </PeopleOSProvider>
                   </SubscriptionProvider>
                 </ProfileProvider>
               </SmartCacheProvider>
