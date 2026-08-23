@@ -23,6 +23,10 @@ import {
   createStandaloneDataStore,
   dateFromToday,
 } from "./standaloneData.js";
+import {
+  getDemoPersona,
+  getStoredDemoPersonaKey,
+} from "../config/demoPersonas.js";
 
 const store = createStandaloneDataStore();
 const DEMO_FILE_URL =
@@ -142,6 +146,58 @@ const findRecord = (records, id, keys = []) =>
     ["id", "_id", ...keys].some((key) => String(item?.[key] || "") === String(id)),
   ) || records[0] || null;
 
+const getActivePersona = () => getDemoPersona(getStoredDemoPersonaKey());
+
+const getActiveProfile = () => {
+  const persona = getActivePersona();
+  const employee = store.employees.find(
+    (item) => item.userId === persona.userId || item.employeeId === persona.employeeId,
+  );
+
+  return {
+    ...DEMO_PROFILE,
+    ...employee,
+    id: employee?.id || persona.userId,
+    _id: employee?._id || persona.userId,
+    userId: persona.userId,
+    employeeId: persona.employeeId,
+    firstName: persona.firstName,
+    lastName: persona.lastName,
+    name: persona.name,
+    fullName: persona.name,
+    email: persona.email,
+    workEmail: persona.email,
+    designation: persona.designation,
+    designationName: persona.designation,
+    department: persona.department,
+    departmentName: persona.department,
+    role: persona.accessRole,
+    displayRole: persona.label,
+    personaKey: persona.key,
+    personaLabel: persona.label,
+    companyId: ORGANIZATION.companyId,
+    companyName: ORGANIZATION.companyName,
+    companyLogo: COMPANY_LOGO,
+    image: employee?.image || DEMO_PROFILE.image,
+    allowedFeatures: DEMO_FEATURES,
+    planName: "Growth",
+    isActive: true,
+    status: "Active",
+  };
+};
+
+const getActiveEmployee = () => getActiveProfile();
+
+const getActiveLeaveAssignment = () => {
+  const profile = getActiveProfile();
+  return store.assignedLeaves.find((item) => item.userId === profile.userId);
+};
+
+const getDirectReports = () => {
+  const profile = getActiveProfile();
+  return store.employees.filter((item) => item.reportingManagerId === profile.userId);
+};
+
 const featureDetails = DEMO_FEATURES.map((featureKey) => ({
   featureKey,
   featuresName: featureKey
@@ -162,16 +218,19 @@ const availablePlans = PLANS.map((plan) => ({
   features: featureDetails.filter((_, index) => index < plan.features.length),
 }));
 
-const buildLoginResponse = (payload) => ({
-  success: true,
-  message: "Welcome to Northstar Digital Labs",
-  token: "standalone-demo-token",
-  role: "admin",
-  user: {
-    ...DEMO_PROFILE,
-    email: payload?.email || DEMO_PROFILE.email,
-  },
-});
+const buildLoginResponse = (payload) => {
+  const profile = getActiveProfile();
+  return {
+    success: true,
+    message: "Welcome to Northstar Digital Labs",
+    token: "standalone-demo-token",
+    role: profile.role,
+    user: {
+      ...profile,
+      email: payload?.email || profile.email,
+    },
+  };
+};
 
 const upcomingBirthdays = EMPLOYEES.slice(1, 5).map((item, index) => {
   const upcoming = dateFromToday(3 + index * 6);
@@ -220,24 +279,55 @@ const adminDashboard = () => ({
   departments: store.departments,
 });
 
-const userDashboard = () => ({
-  welcome: {
-    name: "Meera Iyer",
-    designation: "Senior Software Engineer",
-    image: "/assets/images/dummy-user.png",
-  },
-  departments: store.departments,
-  attendance: {
-    summary: { present: 19, halfday: 2, absent: 1, onLeave: 1 },
-    dateWise: buildUserAttendance({ fromDate: dateFromToday(-6), toDate: dateFromToday(0) }),
-  },
-  leaveStats: { total: 44, used: 8, remaining: 36 },
-  leaveApplicationList: store.leaveRequests.slice(0, 5).map(dashboardLeave),
-  latestMemberList: store.employees.slice(-5).reverse(),
-  announcements: store.announcements.slice(0, 4).map(dashboardAnnouncement),
-  upcomingBirthdays,
-  upcomingHolidays: store.holidays.slice(0, 4),
-});
+const userDashboard = () => {
+  const profile = getActiveProfile();
+  const assignment = getActiveLeaveAssignment();
+  const directReportIds = new Set(getDirectReports().map((item) => item.userId));
+  const relevantLeaveRequests =
+    profile.personaKey === "manager"
+      ? store.leaveRequests.filter((item) => directReportIds.has(item.userId))
+      : store.leaveRequests.filter((item) => item.userId === profile.userId);
+
+  return {
+    welcome: {
+      name: profile.name,
+      designation: profile.designation,
+      image: profile.image,
+      greetingText: `Welcome ${profile.firstName}!`,
+      quote:
+        profile.personaKey === "manager"
+          ? "Your engineering team is on track today."
+          : "Here is everything happening in your workplace today.",
+    },
+    departments: store.departments,
+    attendance: {
+      summary: { present: 19, halfday: 2, absent: 1, onLeave: 1 },
+      dateWise: buildUserAttendance({ fromDate: dateFromToday(-6), toDate: dateFromToday(0) }),
+    },
+    leaveStats: assignment
+      ? {
+          totalLeaves: assignment.total,
+          total: assignment.total,
+          used: assignment.used,
+          remaining: assignment.remaining,
+          byType: assignment.leaves.map((leave) => ({
+            ...leave,
+            leaveTypeId: leave.leaveId,
+            leaveTypeName: leave.leaveType,
+          })),
+        }
+      : { totalLeaves: 44, total: 44, used: 4, remaining: 40, byType: [] },
+    leaveApplicationList: relevantLeaveRequests.slice(0, 5).map(dashboardLeave),
+    latestMemberList: (
+      profile.personaKey === "manager"
+        ? getDirectReports().slice(0, 5)
+        : store.employees.slice(-5).reverse()
+    ).map((member) => ({ ...member, joinedAt: member.joiningDate })),
+    announcements: store.announcements.slice(0, 4).map(dashboardAnnouncement),
+    upcomingBirthdays,
+    upcomingHolidays: store.holidays.slice(0, 4),
+  };
+};
 
 function buildUserAttendance(params = {}) {
   const from = params.fromDate ? new Date(`${params.fromDate}T00:00:00`) : new Date(Date.now() - 6 * 86400000);
@@ -376,8 +466,9 @@ const currentSubscription = () => ({
 });
 
 const handleChat = (path, payload, params) => {
+  const activeProfile = getActiveProfile();
   if (path.includes("company-users")) {
-    return listResponse(store.employees.filter((item) => item.userId !== DEMO_PROFILE.userId), params);
+    return listResponse(store.employees.filter((item) => item.userId !== activeProfile.userId), params);
   }
   if (path.endsWith("/chat/list")) return { success: true, data: store.conversations };
   if (path.includes("/chat/messages/")) {
@@ -399,7 +490,7 @@ const handleChat = (path, payload, params) => {
         participant: receiver,
         participants: payload.isGroup
           ? store.employees.filter((item) => payload.members?.includes(item.userId))
-          : [DEMO_PROFILE, receiver].filter(Boolean),
+          : [activeProfile, receiver].filter(Boolean),
         unreadCount: 0,
         updatedAt: new Date().toISOString(),
       },
@@ -434,13 +525,15 @@ export const buildStandaloneResponse = (config) => {
   if (path.includes("/chatbot/message")) return { success: true, data: { answer: "Northstar's demo assistant has all organization modules available locally.", reply: "Northstar's demo assistant has all organization modules available locally." } };
 
   if (path === "/superadmin/auth/profile" || path === "/profile/getprofile") {
-    return { success: true, profile: DEMO_PROFILE, data: DEMO_PROFILE, user: DEMO_PROFILE };
+    const profile = getActiveProfile();
+    return { success: true, profile, data: profile, user: profile };
   }
   if (path === "/admin/profile/getcompanyprofile") {
-    return { success: true, data: { companyDetail: ORGANIZATION, adminDetail: DEMO_PROFILE } };
+    return { success: true, data: { companyDetail: ORGANIZATION, adminDetail: getActiveProfile() } };
   }
   if (path === "/user/personaldetail/getpersonaldetails") {
-    return { success: true, data: store.employees[1], profile: store.employees[1] };
+    const profile = getActiveEmployee();
+    return { success: true, data: profile, profile };
   }
 
   if (path === "/admin/dashboard/dashboardsummary") return { success: true, data: adminDashboard() };
@@ -509,9 +602,25 @@ export const buildStandaloneResponse = (config) => {
     const employees = filterRecords(store.employees, params);
     return { ...listResponse(employees, params), employees };
   }
-  if (path === "/user/leave/getleaverequest") return listResponse(store.leaveRequests.filter((item) => item.userId === "usr-1002" || item.userId === "usr-1003"), params, { leaveRequests: store.leaveRequests });
-  if (path === "/user/leave/leavebalance") return listResponse(store.assignedLeaves[1]?.leaves || LEAVE_TYPES, params, { leaveBalances: store.assignedLeaves[1]?.leaves || [] });
-  if (path === "/manager/leave/pending-leaves") return listResponse(store.leaveRequests.filter((item) => item.status === "pending"), params);
+  if (path === "/user/leave/getleaverequest") {
+    const leaveRequests = store.leaveRequests.filter(
+      (item) => item.userId === getActiveProfile().userId,
+    );
+    return listResponse(leaveRequests, params, { leaveRequests });
+  }
+  if (path === "/user/leave/leavebalance") {
+    const leaveBalances = getActiveLeaveAssignment()?.leaves || LEAVE_TYPES;
+    return listResponse(leaveBalances, params, { leaveBalances });
+  }
+  if (path === "/manager/leave/pending-leaves") {
+    const directReportIds = new Set(getDirectReports().map((item) => item.userId));
+    return listResponse(
+      store.leaveRequests.filter(
+        (item) => item.status === "pending" && directReportIds.has(item.userId),
+      ),
+      params,
+    );
+  }
 
   if (path === "/admin/holiday/getholiday" || path === "/user/holiday/getholiday" || path === "/admin/holiday/year") return listResponse(store.holidays, params, { holidays: filterRecords(store.holidays, params) });
   if (path.includes("/admin/holiday/getholidaybyid/")) return { success: true, data: findRecord(store.holidays, getRecordId(path), ["holidayId"]) };
@@ -536,7 +645,7 @@ export const buildStandaloneResponse = (config) => {
 
   if (path === "/admin/payroll/getall") return listResponse(store.payrolls, params, { payrolls: filterRecords(store.payrolls, params) });
   if (path === "/user/payroll/getpayslip") {
-    const data = store.payrolls.slice(0, 6);
+    const data = store.payrolls.filter((item) => item.userId === getActiveProfile().userId);
     return { ...listResponse(data, params), payrollsWithMonthName: data };
   }
   if (path.includes("/admin/payroll/viewpayslip/") || path.includes("/user/payroll/viewpayslip/") || path === "/admin/payroll/searchpayroll") {
@@ -555,12 +664,18 @@ export const buildStandaloneResponse = (config) => {
   if (path.includes("/admin/salary/getallowancebyid/")) return { success: true, data: findRecord(store.allowances, getRecordId(path), ["allowanceId"]) };
   if (path.includes("/admin/salary/getdeductionbyid/")) return { success: true, data: findRecord(store.deductions, getRecordId(path), ["deductionId"]) };
 
-  if (path === "/admin/reimbursement/getreimbursementsforadmin" || path === "/user/reimbursement/getmyreimbursements") return listResponse(store.reimbursements, params, { reimbursements: filterRecords(store.reimbursements, params) });
+  if (path === "/admin/reimbursement/getreimbursementsforadmin") return listResponse(store.reimbursements, params, { reimbursements: filterRecords(store.reimbursements, params) });
+  if (path === "/user/reimbursement/getmyreimbursements") {
+    const reimbursements = store.reimbursements.filter(
+      (item) => item.userId === getActiveProfile().userId,
+    );
+    return listResponse(reimbursements, params, { reimbursements });
+  }
   if (path.includes("/reimbursement/getreimbursementbyid/")) return { success: true, data: findRecord(store.reimbursements, getRecordId(path), ["reimbursementId"]) };
   if (path.includes("/reimbursement/viewreimbursementbill/")) return { success: true, data: { fileUrl: DEMO_FILE_URL } };
 
   if (path === "/admin/document/getalldocuments") return listResponse(documentGroups(), params);
-  if (path === "/user/document/alldocuments") return listResponse(store.documents.filter((item) => item.userId === "usr-1002"), params);
+  if (path === "/user/document/alldocuments") return listResponse(store.documents.filter((item) => item.userId === getActiveProfile().userId), params);
   if (path.includes("/admin/document/viewemployeealldocuments/")) return listResponse(store.documents.filter((item) => item.userId === getRecordId(path)), params);
   if (path.includes("/admin/document/view/") || (path.startsWith("/user/document/") && method === "get")) {
     const data = findRecord(store.documents, getRecordId(path), ["documentId"]);
@@ -575,8 +690,14 @@ export const buildStandaloneResponse = (config) => {
 
   if (path === "/admin/hierarchy/managers") return listResponse(managers(), params);
   if (path === "/admin/hierarchy/org-chart") return { success: true, data: buildOrgChart(), totalEmployees: store.employees.length };
-  if (path === "/user/hierarchy/my-reportees") return listResponse(store.employees.filter((item) => item.reportingManagerId === "usr-1001"), params);
-  if (path === "/user/hierarchy/my-manager") return { success: true, data: store.employees[0] };
+  if (path === "/user/hierarchy/my-reportees") return listResponse(getDirectReports(), params);
+  if (path === "/user/hierarchy/my-manager") {
+    const activeEmployee = getActiveEmployee();
+    const manager = store.employees.find(
+      (item) => item.userId === activeEmployee.reportingManagerId,
+    );
+    return { success: true, data: manager || null };
+  }
   if (path === "/user/hierarchy/my-hierarchy") return { success: true, data: buildOrgChart() };
 
   if (path === "/user/birthday/getbirthdays") return listResponse(upcomingBirthdays, params);

@@ -1023,7 +1023,6 @@ import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import { AuthContext } from "../../context/AuthContext.types";
 import { useProfile } from "../../context/useProfile";
 import { useSubscription } from "../../hooks/useSubscription";
-import { useChatWidget } from "../chat/ChatWidgetContext";
 import { useAuth } from "../../hooks/useAuth";
 import { ThemeContext } from "../../theme/ThemeContext.jsx";
 import ShimmerBlock from "../common/shimmer/ShimmerBlock";
@@ -1033,6 +1032,7 @@ import { toastAPI } from "../../services/toastBridge";
 import { getErrorMessage, safeArray } from "../../utils/apiGuards";
 import { uniqueByKeys } from "../../utils/statusFilters";
 import { formatDistanceToNowStrict } from "date-fns";
+import DemoRoleSwitcher from "./DemoRoleSwitcher";
 
 export default function Navbar({ toggleSidebar, sidebarOpen }) {
   const theme = useTheme();
@@ -1244,7 +1244,6 @@ export default function Navbar({ toggleSidebar, sidebarOpen }) {
   // or: useState({ profile: { name: "", role: "", image: "" } })
 
   const { clearSubscription } = useSubscription();
-  const chat = useChatWidget();
   const handleLogout = () => {
     clearSubscription();
     // Logout first, then clean up — prevents chat re-renders during token removal
@@ -1254,7 +1253,7 @@ export default function Navbar({ toggleSidebar, sidebarOpen }) {
   // Profile data yahan se directly use karo
   const displayName = profile?.firstName?.trim() || "--";
   const displayEmail = profile?.email || "--";
-  const userRole = profile?.role || "Role";
+  const userRole = profile?.displayRole || profile?.role || "Role";
   const avatar = profile?.image || "/default-avatar.png";
 
   const { themeKey, setThemeKey, themeOptions } = useContext(ThemeContext);
@@ -1653,7 +1652,6 @@ export default function Navbar({ toggleSidebar, sidebarOpen }) {
             notifications.map((notif) => {
               const id = getNotifId(notif);
               const read = isNotifRead(notif);
-              const highlight = !read;
               const isMarking = Boolean(id && markingIds[id]);
 
               return (
@@ -1761,7 +1759,7 @@ export default function Navbar({ toggleSidebar, sidebarOpen }) {
           <Paper
             elevation={0}
             sx={{
-              width: 220,
+              width: 280,
               borderRadius: 1,
               border: "1px solid var(--color-border-strong)",
               bgcolor: "var(--color-surface)",
@@ -1814,6 +1812,7 @@ export default function Navbar({ toggleSidebar, sidebarOpen }) {
                     Profile
                   </Typography> */}
             </Box>
+            <DemoRoleSwitcher onSwitch={handleUserMenuClose} />
             {role === "admin" && (
               <>
                 <Box

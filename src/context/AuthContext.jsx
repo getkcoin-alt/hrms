@@ -2,6 +2,13 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "./AuthContext.types";
+import { STANDALONE_MODE } from "../config/runtime";
+import {
+  DEFAULT_DEMO_PERSONA_KEY,
+  DEMO_PERSONA_STORAGE_KEY,
+  getDemoPersona,
+  getStoredDemoPersonaKey,
+} from "../config/demoPersonas";
 // import { useProfile } from "./useProfile";
 
 export const AuthProvider = ({ children }) => {
@@ -13,11 +20,25 @@ export const AuthProvider = ({ children }) => {
 
   const [token, setToken] = useState(getStoredToken);
   const [role, setRole] = useState(getStoredRole);
+  const [demoPersonaKey, setDemoPersonaKey] = useState(
+    getStoredDemoPersonaKey,
+  );
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   // const { refreshProfile } = useProfile();
   const isAuthenticated = !!token;
 
   const login = (newToken, userRole) => {
+    if (
+      STANDALONE_MODE &&
+      !localStorage.getItem(DEMO_PERSONA_STORAGE_KEY)
+    ) {
+      localStorage.setItem(
+        DEMO_PERSONA_STORAGE_KEY,
+        DEFAULT_DEMO_PERSONA_KEY,
+      );
+      setDemoPersonaKey(DEFAULT_DEMO_PERSONA_KEY);
+    }
+
     localStorage.setItem("token", newToken);
     localStorage.setItem("role", userRole);
 
@@ -31,9 +52,12 @@ export const AuthProvider = ({ children }) => {
     setTimeout(() => {
       localStorage.removeItem("token");   // Better: remove only auth keys instead of clear()
       localStorage.removeItem("role");
+      localStorage.removeItem(DEMO_PERSONA_STORAGE_KEY);
+      localStorage.removeItem("hrms-smart-cache");
 
       setToken(null);
       setRole(null);
+      setDemoPersonaKey(DEFAULT_DEMO_PERSONA_KEY);
       setIsLoggingOut(false);
 
       navigate("/login", { replace: true });
@@ -46,6 +70,9 @@ export const AuthProvider = ({ children }) => {
     const handleStorageChange = (e) => {
       if (e.key === "token") setToken(e.newValue);
       if (e.key === "role") setRole(e.newValue);
+      if (e.key === DEMO_PERSONA_STORAGE_KEY) {
+        setDemoPersonaKey(getDemoPersona(e.newValue).key);
+      }
     };
 
     window.addEventListener("storage", handleStorageChange);
@@ -63,7 +90,23 @@ export const AuthProvider = ({ children }) => {
     return () => {
       window.removeEventListener("storage", handleStorageChange);
     };
-  }, [token]);  // depend on token to avoid stale closures
+  }, []);
+
+  const switchDemoPersona = (personaKey) => {
+    if (!STANDALONE_MODE) return;
+
+    const persona = getDemoPersona(personaKey);
+    localStorage.setItem(DEMO_PERSONA_STORAGE_KEY, persona.key);
+    localStorage.setItem("role", persona.accessRole);
+    localStorage.removeItem("hrms-smart-cache");
+    setDemoPersonaKey(persona.key);
+    setRole(persona.accessRole);
+    window.location.replace(
+      `/dashboard?demo=${encodeURIComponent(persona.key)}`,
+    );
+  };
+
+  const demoPersona = getDemoPersona(demoPersonaKey);
 
 
   return (
@@ -73,8 +116,10 @@ export const AuthProvider = ({ children }) => {
         role,
         isAuthenticated,
         isLoggingOut,
+        demoPersona,
         login,
         logout,
+        switchDemoPersona,
       }}
     >
       {children}
