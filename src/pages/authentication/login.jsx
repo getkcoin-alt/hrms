@@ -550,7 +550,7 @@ import React, { useState, useEffect } from "react";
 import { Box, TextField, Button, Typography, InputAdornment, IconButton, Grid, styled } from "@mui/material";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 import { authService } from "../../api";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import { useProfile } from "../../context/useProfile";
 import { useSubscription } from "../../hooks/useSubscription";
@@ -592,10 +592,8 @@ const CustomOTP = styled(TextField)({
 
 const Login = () => {
   const { login } = useAuth();
-  const navigate = useNavigate();
-
   const [email, setEmail] = useState(
-    STANDALONE_MODE ? "demo@hrms.local" : "",
+    STANDALONE_MODE ? "priya.sharma@northstar.demo" : "",
   );
   const [password, setPassword] = useState(
     STANDALONE_MODE ? "demo123" : "",
@@ -863,11 +861,11 @@ const Login = () => {
                   }}
                 >
                   <Typography variant="body2" fontWeight={600}>
-                    Frontend demo mode
+                    Northstar Digital Labs demo
                   </Typography>
                   <Typography variant="caption">
-                    No backend is connected. The demo credentials below are
-                    handled entirely in your browser.
+                    Explore a fully populated 24-person organization. Everything
+                    runs locally in your browser.
                   </Typography>
                 </Box>
               )}

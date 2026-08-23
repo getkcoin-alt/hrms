@@ -14,12 +14,12 @@ import { employeeService } from "../../api";
 import { departmentService } from "../../api";
 import { designationService } from "../../api";
 import useSearchFormControls from "../../hooks/useSearchFormControls";
-import { formatDateDMY, formatDateReadable } from "../../utils/dateFormat";
+import { formatDateReadable } from "../../utils/dateFormat";
 import {
   filterActiveDepartments,
   filterActiveDesignations,
-  filterActiveEmployees,
 } from "../../utils/statusFilters";
+import { STANDALONE_MODE } from "../../config/runtime";
 
 export default function AppraisalPage() {
   const [page, setPage] = useState(0);
@@ -135,9 +135,10 @@ export default function AppraisalPage() {
   // Fetch appraisals only on search click
   const fetchAppraisals = useCallback(async () => {
     if (
-      !appliedFilters.departmentId ||
-      !appliedFilters.employeeUserId ||
-      !appliedFilters.designationId
+      !STANDALONE_MODE &&
+      (!appliedFilters.departmentId ||
+        !appliedFilters.employeeUserId ||
+        !appliedFilters.designationId)
     ) {
       return;
     }

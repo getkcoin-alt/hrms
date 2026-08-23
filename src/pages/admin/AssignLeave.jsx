@@ -16,11 +16,12 @@ import { toastAPI } from "../../services/toastBridge";
 import { filterActiveDepartments } from "../../utils/statusFilters";
 import TableShimmer from "../../components/common/shimmer/TableShimmer";
 import useInfinitePagination from "../../hooks/useInfinitePagination";
+import { STANDALONE_MODE } from "../../config/runtime";
 
 export default function AssignLeave() {
   const [departments, setDepartments] = useState([]);
   const [searchKeyValue, setSearchKeyValue] = useState("");
-  const [clickSearch, setClickSearch] = useState(false);
+  const [clickSearch, setClickSearch] = useState(STANDALONE_MODE);
 
   const [openAdd, setOpenAdd] = useState(false);
   const [openEdit, setOpenEdit] = useState(false);
@@ -31,7 +32,9 @@ export default function AssignLeave() {
   const isMobile = useMediaQuery("(max-width:800px)");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const [selectedDepartment, setSelectedDepartment] = useState("");
+  const [selectedDepartment, setSelectedDepartment] = useState(
+    STANDALONE_MODE ? "dep-eng" : "",
+  );
 
   // Leave Details Dialog
   const [leaveDetailsOpen, setLeaveDetailsOpen] = useState(false);
