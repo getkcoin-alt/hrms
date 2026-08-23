@@ -4,7 +4,7 @@ import { Dialog, DialogContent, DialogTitle, IconButton, Typography, Button, Box
 import CloseIcon from "@mui/icons-material/Close";
 import Dustbin from "/assets/icons/dustbin.svg"; // agar path sahi hai to theek, warna adjust kar lena
 import { ExportPdfButton, OrangeDeleteButton } from "../../base/buttons";
-import axios from "axios"; // ya tumhara api service jo bhi use kar rahe ho
+import httpClient from "../../../../api/httpClient";
 import CardShimmer from "../../../common/shimmer/CardShimmer";
 import ButtonShimmer from "../../../common/shimmer/ButtonShimmer";
 
@@ -25,8 +25,8 @@ function DeleteCompanyDialog({ open, onClose, onConfirm, companyId, message }) {
         const token = localStorage.getItem("token");
         // console.log("Token used:", token ? "Present" : "Missing!"); // ← DEBUG 2
 
-        const response = await axios.get(
-          `https://test.edu2all.in/hrms/api/superadmin/companies/getCompanyDeletePreview/${companyId}`,
+        const response = await httpClient.get(
+          `/superadmin/companies/getCompanyDeletePreview/${companyId}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -36,8 +36,8 @@ function DeleteCompanyDialog({ open, onClose, onConfirm, companyId, message }) {
 
         // console.log("API Response:", response.data); // ← DEBUG 3: yeh line dekhna sabse important
 
-        if (response.data?.success) {
-          setPreviewData(response.data.data);
+        if (response?.success) {
+          setPreviewData(response.data);
         } else {
           setError("Failed to fetch preview data");
         }

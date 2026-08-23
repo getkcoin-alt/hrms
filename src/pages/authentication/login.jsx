@@ -557,6 +557,7 @@ import { useSubscription } from "../../hooks/useSubscription";
 import { toastAPI } from "../../services/toastBridge";
 import { getErrorMessage } from "../../utils/apiGuards";
 import { isEntityInactive } from "../../utils/statusFilters";
+import { STANDALONE_MODE } from "../../config/runtime";
 
 const INACTIVE_ACCOUNT_MESSAGE =
   "Your account is inactive. Please contact the super admin.";
@@ -593,8 +594,12 @@ const Login = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState(
+    STANDALONE_MODE ? "demo@hrms.local" : "",
+  );
+  const [password, setPassword] = useState(
+    STANDALONE_MODE ? "demo123" : "",
+  );
   const [otp, setOtp] = useState("");
   const [isOTPMode, setIsOTPMode] = useState(false);
   const [otpSent, setOtpSent] = useState(false);
@@ -787,12 +792,14 @@ const Login = () => {
 
   // Determine button text & disabled state
   const getButtonText = () => {
+    if (STANDALONE_MODE) return "Open Demo Dashboard";
     if (!isOTPMode) return "Login";
     if (!otpSent) return "Send OTP";
     return "Verify & Login";
   };
 
   const isButtonDisabled = () => {
+    if (STANDALONE_MODE) return false;
     if (!isValidEmail) return true;
     if (!isOTPMode) return password.length < 6;
     if (!otpSent) return false; // can always send if email valid
@@ -844,6 +851,26 @@ const Login = () => {
               >
                 Login to your account
               </Typography>
+
+              {STANDALONE_MODE && (
+                <Box
+                  sx={{
+                    mb: 3,
+                    p: 2,
+                    borderRadius: 1,
+                    color: "var(--color-indigo-400-alt2)",
+                    backgroundColor: "var(--color-indigo-100)",
+                  }}
+                >
+                  <Typography variant="body2" fontWeight={600}>
+                    Frontend demo mode
+                  </Typography>
+                  <Typography variant="caption">
+                    No backend is connected. The demo credentials below are
+                    handled entirely in your browser.
+                  </Typography>
+                </Box>
+              )}
 
               {/* Email */}
               <Typography
@@ -1003,7 +1030,7 @@ const Login = () => {
               )}
 
               {/* Switch mode link */}
-              <Box sx={{ textAlign: "center", my: 2 }}>
+              {!STANDALONE_MODE && <Box sx={{ textAlign: "center", my: 2 }}>
                 <Typography
                   variant="body2"
                   color="var(--color-indigo-400-alt2)"
@@ -1023,7 +1050,7 @@ const Login = () => {
                 >
                   {isOTPMode ? "Login with Password" : "Login with OTP"}
                 </Typography>
-              </Box>
+              </Box>}
 
               {/* Main Button */}
               <Button
@@ -1050,7 +1077,7 @@ const Login = () => {
               </Button>
 
               {/* Forgot Password */}
-              <Box textAlign="end">
+              {!STANDALONE_MODE && <Box textAlign="end">
                 <Link
                   to="/forget-password"
                   underline="none"
@@ -1058,7 +1085,7 @@ const Login = () => {
                 >
                   Forget Password?
                 </Link>
-              </Box>
+              </Box>}
             </Box>
           </Grid>
 

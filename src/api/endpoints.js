@@ -1,13 +1,5 @@
 
 
-// // export const API_BASE_URL = 'http://192.168.22.205:4005/api';
-// // export const API_BASE_URL = "https://test.hrvico.com/back/api";
-// export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
-// // export const API_BASE_URL = "https://app.hrvico.com/back/api";
-// // export const API_BASE_URL = "http://localhost:4005/api";
-
-// // export const API_BASE_URL = '/api';
-
 // export const AUTH = {
 //   LOGIN: "/logInGateway/Userlogin",
 //   SEND_LOGIN_OTP: "/admin/auth/sendLoginOtp",
@@ -230,17 +222,9 @@
 //   UPDATE_REIMBURSEMENT: (id) => `/user/reimbursement/updateReimbursement/${id}`,
 
 // }
+import { API_BASE_URL } from "../config/runtime";
 
-
-
-
-// export const API_BASE_URL = 'http://192.168.22.205:4005/api';
-// export const API_BASE_URL = "https://test.hrvico.com/back/api";
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
-// export const API_BASE_URL = "https://app.hrvico.com/back/api";
-// export const API_BASE_URL = "http://localhost:4005/api";
-
-// export const API_BASE_URL = '/api';
+export { API_BASE_URL };
 
 export const AUTH = {
   LOGIN: "/logInGateway/Userlogin",
@@ -464,6 +448,4 @@ export const USER = {
   UPDATE_REIMBURSEMENT: (id) => `/user/reimbursement/updateReimbursement/${id}`,
 
 }
-
-
 

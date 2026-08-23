@@ -1,9 +1,10 @@
 // src/api/axiosInstance.js
 import axios from "axios";
+import { API_BASE_URL } from "../config/runtime";
 
 // Create axios instance
 const axiosInstance = axios.create({
-  baseURL: "https://test.edu2all.in/hrms", //|| "http://localhost:5000/api"
+  baseURL: API_BASE_URL,
   timeout: 10000,
   headers: {
     "Content-Type": "application/json",

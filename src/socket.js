@@ -3,14 +3,16 @@
 // src/socket.js
 import { io } from "socket.io-client";
 import { debugChat, maskToken } from "./utils/chatDebug";
+import { STANDALONE_MODE } from "./config/runtime";
 
-const DEFAULT_SOCKET_WS_URL =
-  "wss://test.hrvico.com/back/socket.io/?EIO=4&transport=websocket";
-// const DEFAULT_SOCKET_WS_URL =
-//   "ws://localhost:4005/socket.io/?EIO=4&transport=websocket";
+const DEFAULT_SOCKET_WS_URL = "";
 
 const resolveSocketConfig = (raw) => {
   const input = String(raw || "").trim() || DEFAULT_SOCKET_WS_URL;
+
+  if (!input) {
+    return { origin: "", path: "/socket.io", configured: false };
+  }
 
   try {
     const url = new URL(input);
@@ -40,8 +42,10 @@ const resolveSocketConfig = (raw) => {
 const {
   origin: SOCKET_ORIGIN,
   path: SOCKET_PATH,
-  configured: hasSocketUrl,
+  configured: hasConfiguredSocketUrl,
 } = resolveSocketConfig(import.meta?.env?.VITE_CHAT_SOCKET_URL);
+
+const hasSocketUrl = !STANDALONE_MODE && hasConfiguredSocketUrl;
 
 debugChat(
   "Resolved socket config",
@@ -55,7 +59,7 @@ debugChat(
   "[CHAT_SOCKET]",
 );
 
-const socket = io(SOCKET_ORIGIN, {
+const socket = io(STANDALONE_MODE ? "http://localhost" : SOCKET_ORIGIN, {
   path: SOCKET_PATH,
   transports: ["websocket"],
   autoConnect: false,
