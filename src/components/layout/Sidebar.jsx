@@ -1018,6 +1018,8 @@ import ArticleOutlinedIcon from "@mui/icons-material/ArticleOutlined";
 import AutoAwesomeOutlinedIcon from "@mui/icons-material/AutoAwesomeOutlined";
 import AccountTreeOutlinedIcon from "@mui/icons-material/AccountTreeOutlined";
 import BoltOutlinedIcon from "@mui/icons-material/BoltOutlined";
+import PublicOutlinedIcon from "@mui/icons-material/PublicOutlined";
+import Diversity3OutlinedIcon from "@mui/icons-material/Diversity3Outlined";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext.types";
 import { useProfile } from "../../context/useProfile";
@@ -1031,6 +1033,7 @@ const collapsedWidth = 65;
 const super_admin = [
   { id: "Home", text: "Home", icon: DashboardOutlinedIcon, path: "/dashboard" },
   { id: "MyWork", text: "My Work", icon: AssignmentTurnedInOutlinedIcon, path: "/my-work" },
+  { id: "AllApps", text: "All Apps", icon: AppsOutlinedIcon, path: "/apps" },
   {
     id: "Platform", text: "Platform", icon: BusinessOutlinedIcon, path: "/companies",
     subItems: [
@@ -1048,6 +1051,8 @@ const super_admin = [
   },
   { id: "Insights", text: "Insights", icon: LeaderboardOutlinedIcon, path: "/insights" },
   { id: "Workflows", text: "Workflows", icon: BoltOutlinedIcon, path: "/workflows" },
+  { id: "Community", text: "Community", icon: Diversity3OutlinedIcon, path: "/community" },
+  { id: "CountryOS", text: "Country OS", icon: PublicOutlinedIcon, path: "/country-os" },
   { id: "ScrizaAI", text: "Scriza AI", icon: AutoAwesomeOutlinedIcon, path: "/scriza-ai" },
   {
     id: "CMS", text: "Content", icon: ArticleOutlinedIcon, path: "/blog-cms",
@@ -1401,6 +1406,7 @@ const EMPLOYEE_LEGACY = [
 const peopleOSAdmin = [
   { id: "Home", text: "Home", icon: DashboardOutlinedIcon, path: "/dashboard" },
   { id: "MyWork", text: "My Work", icon: AssignmentTurnedInOutlinedIcon, path: "/my-work" },
+  { id: "AllApps", text: "All Apps", icon: AppsOutlinedIcon, path: "/apps" },
   {
     id: "People", text: "People", icon: GroupsOutlinedIcon, path: "/employees",
     subItems: [
@@ -1446,6 +1452,8 @@ const peopleOSAdmin = [
   },
   { id: "Insights", text: "Insights", icon: LeaderboardOutlinedIcon, path: "/insights" },
   { id: "Workflows", text: "Workflows", icon: BoltOutlinedIcon, path: "/workflows" },
+  { id: "Community", text: "Community", icon: Diversity3OutlinedIcon, path: "/community" },
+  { id: "CountryOS", text: "Country OS", icon: PublicOutlinedIcon, path: "/country-os" },
   { id: "ScrizaAI", text: "Scriza AI", icon: AutoAwesomeOutlinedIcon, path: "/scriza-ai" },
   {
     id: "AdminTools", text: "Admin", icon: AdminPanelSettingsOutlinedIcon, path: "/health-monitor",
@@ -1460,6 +1468,7 @@ const peopleOSAdmin = [
 const peopleOSEmployee = [
   { id: "Home", text: "Home", icon: DashboardOutlinedIcon, path: "/dashboard" },
   { id: "MyWork", text: "My Work", icon: AssignmentTurnedInOutlinedIcon, path: "/my-work" },
+  { id: "AllApps", text: "All Apps", icon: AppsOutlinedIcon, path: "/apps" },
   {
     id: "People", text: "People", icon: GroupsOutlinedIcon, path: "/personalDetails",
     subItems: [
@@ -1497,6 +1506,8 @@ const peopleOSEmployee = [
     ],
   },
   { id: "Announcement", text: "Engage", icon: CampaignOutlinedIcon, path: "/announcement" },
+  { id: "Community", text: "Community", icon: Diversity3OutlinedIcon, path: "/community" },
+  { id: "CountryOS", text: "Country OS", icon: PublicOutlinedIcon, path: "/country-os" },
   { id: "ScrizaAI", text: "Scriza AI", icon: AutoAwesomeOutlinedIcon, path: "/scriza-ai" },
 ];
 

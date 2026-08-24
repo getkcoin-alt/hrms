@@ -35,6 +35,9 @@ export default function MainLayout({ children }) {
     location.pathname === "/dashboard" ||
     location.pathname === "/my-work" ||
     location.pathname === "/scriza-ai" ||
+    location.pathname === "/apps" ||
+    location.pathname === "/country-os" ||
+    location.pathname === "/community" ||
     location.pathname === "/insights" ||
     location.pathname === "/workflows" ||
     location.pathname.startsWith("/people/employees/") ||

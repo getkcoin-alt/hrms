@@ -12,6 +12,7 @@ import {
   PERSONA_HOME,
   WORK_ITEMS,
 } from "../data/peopleosMockData";
+import { CAPABILITY_CATALOG, resolveCapabilityPath } from "../data/globalProductData";
 
 const wait = (value, delay = 180) =>
   new Promise((resolve) => window.setTimeout(() => resolve(value), delay));
@@ -33,11 +34,22 @@ export const peopleOSService = {
 
   search(query = "", persona = "employee") {
     const normalized = query.trim().toLowerCase();
-    const results = GLOBAL_SEARCH_ITEMS.filter(
+    const peopleAndWork = GLOBAL_SEARCH_ITEMS.filter(
       (item) =>
         item.roles.includes(persona) &&
         (!normalized || `${item.title} ${item.subtitle} ${item.category}`.toLowerCase().includes(normalized)),
-    ).slice(0, 12);
+    );
+    const capabilities = CAPABILITY_CATALOG.filter((item) =>
+      item.roles.includes(persona) &&
+      (!normalized || `${item.name} ${item.description} ${item.category} ${item.tags.join(" ")}`.toLowerCase().includes(normalized)),
+    ).map((item) => ({
+      id: item.id,
+      title: item.name,
+      subtitle: item.description,
+      category: "App",
+      path: resolveCapabilityPath(item, persona),
+    }));
+    const results = [...capabilities, ...peopleAndWork].slice(0, 12);
     return wait(copy(results), 80);
   },
 
@@ -79,9 +91,9 @@ export const peopleOSService = {
     if (normalized.includes("team") || normalized.includes("manager")) answer = "Engineering is at 80% availability this week. One leave overlaps the Atlas release, and three quarterly check-ins are due. I can prepare a manager action plan for review.";
     if (normalized.includes("hire") || normalized.includes("candidate")) answer = "Six roles are open with 60 candidates in pipeline. Senior Frontend Engineer has the highest volume; five profiles are ready for structured review.";
     if (context.employeeName) answer = `${context.employeeName}'s profile is active and complete. Recent performance is on track, leave usage is within policy, and the next recommended action is a career check-in.`;
-    return wait({ answer, sources: ["People directory", "My Work", "Attendance", "Payroll"], generatedAt: new Date().toISOString() }, 500);
+    if (context.countryName && (normalized.includes("country") || normalized.includes("rule") || normalized.includes("compliance"))) answer = `${context.countryName} Country OS is active. I reviewed the local vocabulary and operating-readiness checks in this demo. The items marked Review should be validated by the local people and legal team before payroll or policy decisions are confirmed.`;
+    return wait({ answer, sources: ["People directory", "My Work", context.countryName ? `${context.countryName} Country OS` : "Attendance", "Payroll"], generatedAt: new Date().toISOString() }, 500);
   },
 };
 
 export default peopleOSService;
-

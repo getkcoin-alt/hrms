@@ -475,6 +475,9 @@ import InsightsOverview from "../features/peopleos/pages/InsightsOverview";
 import WorkflowsOverview from "../features/peopleos/pages/WorkflowsOverview";
 import Employee360 from "../features/peopleos/pages/Employee360";
 import AddEmployeeWizard from "../features/peopleos/pages/AddEmployeeWizard";
+import AppDirectory from "../features/peopleos/pages/AppDirectory";
+import CountryOS from "../features/peopleos/pages/CountryOS";
+import CommunityHub from "../features/peopleos/pages/CommunityHub";
 // import ChatPage from "../pages/chat/Chat";
 // import NewChatPage from "../pages/chat/NewChat";
 
@@ -490,6 +493,9 @@ export default function AppRoutes() {
         "/overview",
         "/my-work",
         "/scriza-ai",
+        "/apps",
+        "/country-os",
+        "/community",
         "/insights",
         "/workflows",
         "/people/employees",
@@ -516,6 +522,9 @@ export default function AppRoutes() {
         "/overview",
         "/my-work",
         "/scriza-ai",
+        "/apps",
+        "/country-os",
+        "/community",
         "/insights",
         "/workflows",
         "/people/employees",
@@ -564,6 +573,9 @@ export default function AppRoutes() {
         "/overview",
         "/my-work",
         "/scriza-ai",
+        "/apps",
+        "/country-os",
+        "/community",
         "/people/employees",
         "/personalDetails",
         "/departments",
@@ -629,6 +641,9 @@ export default function AppRoutes() {
       />
       <Route path="/my-work" element={<MyWork />} />
       <Route path="/scriza-ai" element={<ScrizaAIWorkspace />} />
+      <Route path="/apps" element={<AppDirectory />} />
+      <Route path="/country-os" element={<CountryOS />} />
+      <Route path="/community" element={<CommunityHub />} />
       <Route path="/people/employees/:id" element={<Employee360 />} />
 
       {role === "super_admin" && (

@@ -5,6 +5,9 @@ import AssignmentTurnedInRoundedIcon from "@mui/icons-material/AssignmentTurnedI
 import AutoAwesomeRoundedIcon from "@mui/icons-material/AutoAwesomeRounded";
 import PersonAddAltRoundedIcon from "@mui/icons-material/PersonAddAltRounded";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
+import AppsRoundedIcon from "@mui/icons-material/AppsRounded";
+import PublicRoundedIcon from "@mui/icons-material/PublicRounded";
+import Diversity3RoundedIcon from "@mui/icons-material/Diversity3Rounded";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../../hooks/useAuth";
@@ -14,6 +17,9 @@ import { usePeopleOS } from "../context/usePeopleOS";
 const quickActions = [
   { title: "Go to Home", subtitle: "Your role-based daily brief", path: "/dashboard", icon: HomeRoundedIcon, roles: ["admin", "hr", "manager", "employee", "super_admin"] },
   { title: "Open My Work", subtitle: "Tasks, approvals, and requests", path: "/my-work", icon: AssignmentTurnedInRoundedIcon, roles: ["admin", "hr", "manager", "employee", "super_admin"] },
+  { title: "Open All Apps", subtitle: "Every capability available to your role", path: "/apps", icon: AppsRoundedIcon, roles: ["admin", "hr", "manager", "employee", "super_admin"] },
+  { title: "Open Country OS", subtitle: "Local language, rules, and operating readiness", path: "/country-os", icon: PublicRoundedIcon, roles: ["admin", "hr", "manager", "employee", "super_admin"] },
+  { title: "Open Community", subtitle: "Recognition, communities, and growth", path: "/community", icon: Diversity3RoundedIcon, roles: ["admin", "hr", "manager", "employee", "super_admin"] },
   { title: "Ask Scriza AI", subtitle: "Explore people data in plain language", path: "/scriza-ai", icon: AutoAwesomeRoundedIcon, roles: ["admin", "hr", "manager", "employee", "super_admin"] },
   { title: "Add employee", subtitle: "Start guided onboarding", path: "/employees/add", icon: PersonAddAltRoundedIcon, roles: ["admin", "hr"] },
 ];
@@ -45,7 +51,7 @@ export default function CommandPalette() {
   return (
     <Dialog open={commandOpen} onClose={() => setCommandOpen(false)} fullWidth maxWidth="sm" PaperProps={{ sx: { borderRadius: 3, position: "absolute", top: 56, m: 0, overflow: "hidden" } }}>
       <DialogContent sx={{ p: 0 }}>
-        <TextField autoFocus fullWidth value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search people, tasks, leave, jobs…" variant="standard" InputProps={{ disableUnderline: true, startAdornment: <InputAdornment position="start"><SearchRoundedIcon color="action" /></InputAdornment>, endAdornment: <Chip label="ESC" size="small" variant="outlined" /> }} sx={{ px: 2.5, py: 2, "& input": { fontSize: 17 } }} />
+        <TextField autoFocus fullWidth value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search people, apps, payroll, growth…" variant="standard" InputProps={{ disableUnderline: true, startAdornment: <InputAdornment position="start"><SearchRoundedIcon color="action" /></InputAdornment>, endAdornment: <Chip label="ESC" size="small" variant="outlined" /> }} sx={{ px: 2.5, py: 2, "& input": { fontSize: 17 } }} />
         <Box borderTop="1px solid" borderColor="divider" maxHeight="min(520px, 70vh)" overflow="auto">
           {!query && (
             <>
@@ -68,7 +74,7 @@ export default function CommandPalette() {
                   <Chip label={item.category} size="small" variant="outlined" />
                 </ListItemButton>
               ))}</List>
-              {!results.length && <Box textAlign="center" py={6}><SearchRoundedIcon color="disabled" sx={{ fontSize: 36 }} /><Typography fontWeight={700} mt={1}>No matching people or work</Typography><Typography variant="body2" color="text.secondary">Try a name, department, job, or request.</Typography></Box>}
+              {!results.length && <Box textAlign="center" py={6}><SearchRoundedIcon color="disabled" sx={{ fontSize: 36 }} /><Typography fontWeight={700} mt={1}>No matching result</Typography><Typography variant="body2" color="text.secondary">Try a person, app, country, job, or request.</Typography></Box>}
             </>
           )}
         </Box>

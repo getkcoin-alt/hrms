@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { PeopleOSContext } from "./PeopleOSContext.types";
+import {
+  COUNTRY_WORKSPACE_STORAGE_KEY,
+  getCountryWorkspace,
+  readStoredCountryId,
+} from "../data/countryOperatingModels";
 const WORK_STATE_KEY = "scriza-peopleos-work-state-v1";
 
 const readWorkState = () => {
@@ -15,6 +20,7 @@ export function PeopleOSProvider({ children }) {
   const [aiOpen, setAiOpen] = useState(false);
   const [aiContext, setAiContext] = useState({});
   const [workState, setWorkState] = useState(readWorkState);
+  const [countryId, setCountryIdState] = useState(readStoredCountryId);
 
   useEffect(() => {
     const handleKeyboard = (event) => {
@@ -45,6 +51,14 @@ export function PeopleOSProvider({ children }) {
     });
   }, []);
 
+  const setCountryId = useCallback((nextCountryId) => {
+    const next = getCountryWorkspace(nextCountryId);
+    localStorage.setItem(COUNTRY_WORKSPACE_STORAGE_KEY, next.id);
+    setCountryIdState(next.id);
+  }, []);
+
+  const country = useMemo(() => getCountryWorkspace(countryId), [countryId]);
+
   const value = useMemo(() => ({
     commandOpen,
     setCommandOpen,
@@ -54,7 +68,10 @@ export function PeopleOSProvider({ children }) {
     openAI,
     workState,
     updateWorkItem,
-  }), [commandOpen, aiOpen, aiContext, openAI, workState, updateWorkItem]);
+    countryId,
+    country,
+    setCountryId,
+  }), [commandOpen, aiOpen, aiContext, openAI, workState, updateWorkItem, countryId, country, setCountryId]);
 
   return <PeopleOSContext.Provider value={value}>{children}</PeopleOSContext.Provider>;
 }

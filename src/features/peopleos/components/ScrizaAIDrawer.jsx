@@ -9,7 +9,7 @@ import { usePeopleOS } from "../context/usePeopleOS";
 const suggestions = ["Summarize my priorities", "Which people need attention?", "Explain payroll changes", "Show pending leave decisions"];
 
 export default function ScrizaAIDrawer() {
-  const { aiOpen, setAiOpen, aiContext } = usePeopleOS();
+  const { aiOpen, setAiOpen, aiContext, country } = usePeopleOS();
   const [prompt, setPrompt] = useState("");
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -24,7 +24,7 @@ export default function ScrizaAIDrawer() {
     setMessages((previous) => [...previous, { role: "user", text: clean }]);
     setPrompt("");
     setLoading(true);
-    const response = await peopleOSService.askAI(clean, aiContext);
+    const response = await peopleOSService.askAI(clean, { ...aiContext, countryName: country.country, countryVocabulary: country.vocabulary });
     setMessages((previous) => [...previous, { role: "assistant", text: response.answer, sources: response.sources }]);
     setLoading(false);
   };
@@ -32,7 +32,7 @@ export default function ScrizaAIDrawer() {
   return (
     <Drawer anchor="right" open={aiOpen} onClose={() => setAiOpen(false)} PaperProps={{ sx: { width: { xs: "100%", sm: 440 }, p: 0 } }}>
       <Stack direction="row" alignItems="center" justifyContent="space-between" px={2.5} py={2} borderBottom="1px solid" borderColor="divider">
-        <Stack direction="row" alignItems="center" spacing={1.25}><Avatar sx={{ bgcolor: "primary.main", width: 38, height: 38 }}><AutoAwesomeRoundedIcon fontSize="small" /></Avatar><Box><Typography fontWeight={800}>Scriza AI</Typography><Typography variant="caption" color="text.secondary">People intelligence, with human review</Typography></Box></Stack>
+        <Stack direction="row" alignItems="center" spacing={1.25}><Avatar sx={{ bgcolor: "primary.main", width: 38, height: 38 }}><AutoAwesomeRoundedIcon fontSize="small" /></Avatar><Box><Typography fontWeight={800}>Scriza AI</Typography><Typography variant="caption" color="text.secondary">{country.flag} {country.country} context · human review</Typography></Box></Stack>
         <IconButton aria-label="Close Scriza AI" onClick={() => setAiOpen(false)}><CloseRoundedIcon /></IconButton>
       </Stack>
       <Box flex={1} overflow="auto" p={2.5} sx={{ minHeight: 0 }}>

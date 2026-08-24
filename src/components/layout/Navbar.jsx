@@ -1035,6 +1035,7 @@ import { uniqueByKeys } from "../../utils/statusFilters";
 import { formatDistanceToNowStrict } from "date-fns";
 import DemoRoleSwitcher from "./DemoRoleSwitcher";
 import { usePeopleOS } from "../../features/peopleos/context/usePeopleOS";
+import GlobalCountrySwitcher from "../../features/peopleos/components/GlobalCountrySwitcher";
 
 export default function Navbar({ toggleSidebar, sidebarOpen }) {
   const theme = useTheme();
@@ -1382,9 +1383,10 @@ export default function Navbar({ toggleSidebar, sidebarOpen }) {
             sx={{
               display: "flex",
               alignItems: "center",
-              gap: { xs: 1, sm: 3 },
+              gap: { xs: 0.75, sm: 1.5, xl: 2 },
             }}
           >
+            <GlobalCountrySwitcher />
             <FormControl
               size="small"
               sx={{
@@ -1396,7 +1398,7 @@ export default function Navbar({ toggleSidebar, sidebarOpen }) {
 
                 boxShadow: "0 1px 3px var(--color-black-alpha-10)",
 
-                display: { xs: "none", sm: "block", textAlign: "center" },
+                display: { xs: "none", xl: "block", textAlign: "center" },
               }}
             >
               <Select
