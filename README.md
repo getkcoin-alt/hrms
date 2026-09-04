@@ -1,16 +1,82 @@
-# React + Vite
+# PeopleOS — HRMS & Employee Operations Workspace
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React-based HRMS / people-operations workspace focused on employee management, internal workflows, operational visibility, and an AI-assisted work surface.
 
-Currently, two official plugins are available:
+This repository is part of Karnveer Singh's public engineering portfolio and demonstrates product-oriented frontend architecture for a larger business system.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Product areas visible in the codebase
 
-## React Compiler
+The application includes dedicated modules and pages for:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Employee onboarding through an `AddEmployeeWizard`
+- Employee-level `Employee360` views
+- People / organizational insights
+- Workflow overview and internal task surfaces
+- App / tool directory
+- Community workspace
+- Country / region-oriented views
+- AI workspace integration surface
+- Daily work / operations view
 
-## Expanding the ESLint configuration
+The codebase also includes separate API, services, routing, context, configuration, socket, feature, and design layers rather than keeping the application in one monolithic component.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Architecture
+
+```text
+src/
+├── api/                 # API-facing integration layer
+├── blueprint/           # Main PeopleOS application composition
+├── components/          # Shared UI components
+├── config/              # Runtime/application configuration
+├── context/             # Shared application state/context
+├── features/
+│   └── peopleos/
+│       ├── components/
+│       ├── context/
+│       ├── data/
+│       ├── design/
+│       ├── pages/
+│       └── services/
+├── pages/               # Application pages
+├── routes/              # Routing
+├── services/            # Shared service layer
+├── socket.js            # Realtime/socket integration surface
+└── theme/               # UI theme system
+```
+
+## Representative PeopleOS pages
+
+- `AddEmployeeWizard.jsx`
+- `Employee360.jsx`
+- `InsightsOverview.jsx`
+- `WorkflowsOverview.jsx`
+- `ScrizaAIWorkspace.jsx`
+- `MyWork.jsx`
+- `Today.jsx`
+- `AppDirectory.jsx`
+- `CommunityHub.jsx`
+- `CountryOS.jsx`
+
+## Stack
+
+- React
+- Vite
+- JavaScript / JSX
+- Modular feature architecture
+- API/service abstraction
+- Realtime socket layer
+- Docker support
+- Vercel configuration
+- CI configuration
+
+## Why this project matters
+
+Many internal business systems fail because employee data, workflows, communication, reporting, and operational actions are split across unrelated tools. PeopleOS explores a unified product surface for those workflows, with room for automation and AI assistance where useful.
+
+## Portfolio
+
+Karnveer Singh — AI Automation Developer & Software Architect
+
+- https://karnveer.com
+- https://github.com/getkcoin-alt
+- karnveer@scriza.in
